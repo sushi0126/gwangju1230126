@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>광주 — GWANGJU TRIP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #3A5AFF;
+    --orange: #FF6B4A;
+    --bg: #F8F9FA;
+    --dark: #0D0D0D;
+    --mid: #1A1A2E;
+    --gray: #6B7280;
+    --light-gray: #E5E7EB;
+    --card-bg: #FFFFFF;
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    background: rgba(13,13,13,0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.12em;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--orange); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--orange); }
+
+  .nav-cta {
+    background: var(--orange);
+    color: #fff !important;
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-size: 0.7rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255,107,74,0.4);
+    color: #fff !important;
+  }
+
+  /* ── HERO ── */
+  #intro {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+  }
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  /* 원래 있던 그라데이션 뒤에 사진(url)을 추가한 거다 */
+  background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('imgs/s3-img4.jpeg');
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+  /* Animated blobs */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    animation: float 8s ease-in-out infinite alternate;
+  }
+
+  .blob-1 {
+    width: 600px; height: 600px;
+    background: var(--blue);
+    top: -100px; right: -100px;
+    animation-delay: 0s;
+  }
+
+  .blob-2 {
+    width: 400px; height: 400px;
+    background: var(--orange);
+    bottom: 100px; left: -80px;
+    animation-delay: -3s;
+    opacity: 0.25;
+  }
+
+  .blob-3 {
+    width: 300px; height: 300px;
+    background: #8B5CF6;
+    top: 40%; left: 40%;
+    animation-delay: -5s;
+    opacity: 0.2;
+  }
+
+  @keyframes float {
+    0% { transform: translate(0,0) scale(1); }
+    100% { transform: translate(30px,20px) scale(1.1); }
+  }
+
+  /* Grid overlay */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 1;
+  }
+
+  /* Floating tags */
+  .hero-tag {
+    position: absolute;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.05em;
+    animation: drift 6s ease-in-out infinite alternate;
+    z-index: 2;
+  }
+
+  .hero-tag:nth-child(1) { top: 22%; left: 8%; animation-delay: 0s; }
+  .hero-tag:nth-child(2) { top: 35%; right: 12%; animation-delay: -2s; }
+  .hero-tag:nth-child(3) { top: 55%; left: 5%; animation-delay: -4s; }
+  .hero-tag:nth-child(4) { top: 18%; right: 20%; animation-delay: -1s; }
+
+  @keyframes drift {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-12px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    padding: 0 40px 80px;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 2px;
+    background: var(--orange);
+    display: block;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 12vw, 10rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 24px;
+  }
+
+  .hero-title .accent { color: var(--orange); }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 40px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--orange);
+    color: #fff;
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(255,107,74,0.5);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.2);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover {
+    border-color: rgba(255,255,255,0.6);
+    color: #fff;
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    right: 40px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--blue);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-flex;
+    gap: 60px;
+    animation: tickerRun 20s linear infinite;
+  }
+
+  .ticker-item {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    flex-shrink: 0;
+  }
+
+  .ticker-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--orange);
+    border-radius: 50%;
+    margin-right: 30px;
+    vertical-align: middle;
+  }
+
+  @keyframes tickerRun {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 100px 40px; }
+
+  .section-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin-bottom: 12px;
+  }
+
+  .section-desc {
+    font-size: 1rem;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 500px;
+    margin-bottom: 60px;
+  }
+
+  /* ── EDITORS PICK ── */
+  #editors-pick {
+    background: var(--dark);
+    color: #fff;
+    padding: 80px 40px;
+  }
+
+  #editors-pick .section-label { color: var(--orange); }
+  #editors-pick .section-title { color: #fff; }
+  #editors-pick .section-desc { color: rgba(255,255,255,0.5); }
+
+  .pick-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-rows: 260px 260px;
+    gap: 16px;
+  }
+
+  .pick-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .pick-card:first-child {
+    grid-row: 1 / 3;
+  }
+
+  .pick-card-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+  }
+
+  .pick-card:hover .pick-card-bg {
+    transform: scale(1.06);
+  }
+
+  .pick-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 60%);
+  }
+
+  .pick-card-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 24px;
+  }
+
+  .pick-rank {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: rgba(255,255,255,0.15);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .pick-tag {
+    display: inline-block;
+    background: var(--orange);
+    color: #fff;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+
+  .pick-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .pick-sub {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ── TASTE SECTION ── */
+  #taste { background: var(--bg); }
+
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto;
+    gap: 16px;
+  }
+
+  .bento-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .bento-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.12);
+  }
+
+  .bento-c1 { grid-column: span 5; }
+  .bento-c2 { grid-column: span 4; }
+  .bento-c3 { grid-column: span 3; }
+  .bento-c4 { grid-column: span 6; }
+  .bento-c5 { grid-column: span 6; }
+  .bento-c6 { grid-column: span 4; }
+  .bento-c7 { grid-column: span 5; }
+  .bento-c8 { grid-column: span 3; }
+
+  .bento-img {
+    width: 100%;
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .bento-tall .bento-img { height: 320px; }
+
+  .bento-body {
+    padding: 20px;
+  }
+
+  .bento-cat {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+
+  .bento-name {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+
+  .bento-desc {
+    font-size: 0.8rem;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  .bento-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .bento-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  .star { color: #FBBF24; }
+
+  .bento-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+  }
+
+  .badge-hot { background: #FEE2E2; color: #EF4444; }
+  .badge-new { background: #DBEAFE; color: var(--blue); }
+  .badge-pick { background: #FFF7ED; color: var(--orange); }
+
+  /* Highlight card */
+  .bento-highlight {
+    background: linear-gradient(135deg, var(--blue), #1a3aff);
+    color: #fff;
+  }
+
+  .bento-highlight .bento-cat { color: rgba(255,255,255,0.6); }
+  .bento-highlight .bento-name { color: #fff; }
+  .bento-highlight .bento-desc { color: rgba(255,255,255,0.7); }
+
+  .bento-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: rgba(255,255,255,0.15);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  /* ── SPOT SECTION ── */
+  #spot {
+    background: linear-gradient(to bottom, var(--dark) 0%, #0f2460 100%);
+    color: #fff;
+  }
+
+  #spot .section-label { color: var(--orange); }
+  #spot .section-title { color: #fff; }
+  #spot .section-desc { color: rgba(255,255,255,0.5); }
+
+  .spot-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .spot-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+    height: 460px;
+    cursor: pointer;
+  }
+
+  .spot-card-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.6s ease;
+  }
+
+  .spot-card:hover .spot-card-bg {
+    transform: scale(1.08);
+  }
+
+  .spot-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 30%, transparent 70%);
+  }
+
+  .spot-card-content {
+    position: absolute;
+    bottom: 0;
+    padding: 28px;
+    width: 100%;
+  }
+
+  .spot-icon {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    backdrop-filter: blur(8px);
+  }
+
+  .spot-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  .spot-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.04em;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .spot-desc {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .spot-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+
+  .spot-link:hover { border-color: var(--orange); color: var(--orange); }
+
+  /* ── COURSE SECTION ── */
+  #course { background: #fff; }
+
+  .course-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .course-tab {
+    padding: 12px 24px;
+    border-radius: 100px;
+    border: 1.5px solid var(--light-gray);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--gray);
+    cursor: pointer;
+    transition: all 0.2s;
+    background: transparent;
+  }
+
+  .course-tab.active,
+  .course-tab:hover {
+    background: var(--dark);
+    border-color: var(--dark);
+    color: #fff;
+  }
+
+  .course-list {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .course-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    position: relative;
+    padding-bottom: 32px;
+  }
+
+  .step:last-child { padding-bottom: 0; }
+
+  .step::before {
+    content: '';
+    position: absolute;
+    left: 17px;
+    top: 36px;
+    bottom: 0;
+    width: 2px;
+    background: var(--light-gray);
+  }
+
+  .step:last-child::before { display: none; }
+
+  .step-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--dark);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step.highlight-step .step-num {
+    background: var(--orange);
+  }
+
+  .step-info {}
+
+  .step-time {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--blue);
+    margin-bottom: 4px;
+  }
+
+  .step-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .step-tip {
+    font-size: 0.78rem;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  .course-map {
+    background: linear-gradient(135deg, #e0e7ff, #dbeafe);
+    border-radius: var(--radius);
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .map-placeholder {
+    font-size: 4rem;
+    margin-bottom: 16px;
+  }
+
+  .map-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    color: var(--blue);
+  }
+
+  .map-sub {
+    font-size: 0.8rem;
+    color: rgba(58,90,255,0.6);
+  }
+
+  /* Map pins decoration */
+  .map-pin {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--orange);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 4px 12px rgba(255,107,74,0.4);
+  }
+
+  /* ── GUIDE SECTION ── */
+  #guide { background: var(--bg); }
+
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .guide-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .guide-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+  }
+
+  .guide-card.wide { grid-column: span 2; }
+
+  .guide-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .guide-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+
+  .guide-desc {
+    font-size: 0.85rem;
+    color: var(--gray);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .transport-items {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .transport-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .transport-icon { font-size: 1.4rem; }
+
+  .transport-name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .transport-sub {
+    font-size: 0.7rem;
+    color: var(--gray);
+  }
+
+  /* Festival calendar */
+  .festival-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .festival-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--light-gray);
+  }
+
+  .festival-item:last-child { border-bottom: none; }
+
+  .festival-month {
+    width: 52px;
+    height: 52px;
+    background: var(--dark);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .f-month-abbr {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--orange);
+  }
+
+  .f-month-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .festival-info { flex: 1; }
+
+  .festival-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .festival-date {
+    font-size: 0.75rem;
+    color: var(--gray);
+  }
+
+  .festival-save {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--light-gray);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s;
+    background: transparent;
+  }
+
+  .festival-save:hover,
+  .festival-save.saved {
+    background: #FEE2E2;
+    border-color: #EF4444;
+  }
+
+  /* Accom card */
+  .accom-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .accom-card {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .accom-img {
+    height: 130px;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .accom-info {
+    padding: 12px;
+    background: var(--bg);
+  }
+
+  .accom-name {
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .accom-price {
+    font-size: 0.75rem;
+    color: var(--blue);
+    font-weight: 700;
+  }
+
+  /* ── SNS FEED ── */
+  .sns-section {
+    background: var(--dark);
+    padding: 60px 40px;
+    overflow: hidden;
+  }
+
+  .sns-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+
+  .sns-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: #fff;
+    letter-spacing: 0.06em;
+  }
+
+  .sns-hashtag {
+    font-size: 0.78rem;
+    color: var(--orange);
+    font-weight: 700;
+  }
+
+  .sns-track {
+    display: flex;
+    gap: 16px;
+    animation: snsScroll 22s linear infinite;
+    width: max-content;
+  }
+
+  @keyframes snsScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .sns-item {
+    width: 200px;
+    height: 200px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .sns-item-bg {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.4s;
+  }
+
+  .sns-item:hover .sns-item-bg { transform: scale(1.1); }
+
+  .sns-item-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+  }
+
+  .sns-item:hover .sns-item-overlay {
+    background: rgba(58,90,255,0.4);
+  }
+
+  .sns-like {
+    font-size: 1.2rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+    color: #fff;
+  }
+
+  .sns-item:hover .sns-like { opacity: 1; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 60px 40px 40px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 60px;
+  }
+
+  .footer-brand {}
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.12em;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  .footer-logo span { color: var(--orange); }
+
+  .footer-tagline {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .footer-col-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 16px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-links a {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--orange); }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.25);
+  }
+
+  .social-links {
+    display: flex;
+    gap: 16px;
+  }
+
+  .social-link {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+
+  .social-link:hover { background: var(--blue); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .pick-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+    }
+    .pick-card:first-child { grid-row: auto; }
+    .bento-c1, .bento-c2, .bento-c3 { grid-column: span 6; }
+    .bento-c4, .bento-c5 { grid-column: span 6; }
+    .spot-grid { grid-template-columns: repeat(2, 1fr); }
+    .guide-grid { grid-template-columns: 1fr; }
+    .guide-card.wide { grid-column: span 1; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .accom-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    section { padding: 70px 20px; }
+    #editors-pick, .sns-section { padding: 60px 20px; }
+    .hero-content { padding: 0 20px 60px; }
+    .pick-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .bento-grid { grid-template-columns: 1fr; }
+    .bento-c1, .bento-c2, .bento-c3, .bento-c4, .bento-c5,
+    .bento-c6, .bento-c7, .bento-c8 { grid-column: span 1; }
+    .spot-grid { grid-template-columns: 1fr; }
+    .course-list { grid-template-columns: 1fr; }
+    .course-map { height: 260px; }
+    .guide-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .accom-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">GWJ<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#intro">Intro</a></li>
+    <li><a href="#taste">Taste</a></li>
+    <li><a href="#spot">Spot</a></li>
+    <li><a href="#course">Course</a></li>
+    <li><a href="#guide" class="nav-cta">여행 플랜 보기</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="intro" style="padding:0;">
+  <div class="hero-bg"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="hero-grid"></div>
+
+  <span class="hero-tag">🎨 아시아문화전당</span>
+  <span class="hero-tag">🍜 광주 7미 맛집</span>
+  <span class="hero-tag">🚲 타랑께 자전거</span>
+  <span class="hero-tag">🌿 무등산 국립공원</span>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">2025 GWANGJU TRAVEL GUIDE</div>
+    <h1 class="hero-title">
+      FEEL<br>GWANG<span class="accent">JU</span>
+    </h1>
+    <p class="hero-subtitle">
+      전통과 힙함이 공존하는 도시.<br>
+      광주의 골목, 맛, 예술을 제대로 탐험해보세요.
+    </p>
+    <div class="hero-actions">
+      <a href="#taste" class="btn-primary">
+        지금 탐색하기 →
+      </a>
+      <a href="#course" class="btn-ghost">
+        코스 둘러보기
+      </a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span class="ticker-dot"></span>광주 7미 맛집 투어</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>양림동 역사마을 산책</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>동명동 카페거리 핫플</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>아시아문화전당 전시</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>무등산 국립공원</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>1913 송정역 시장</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>광주 김치 체험</span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item"><span class="ticker-dot"></span>광주 7미 맛집 투어</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>양림동 역사마을 산책</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>동명동 카페거리 핫플</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>아시아문화전당 전시</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>무등산 국립공원</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>1913 송정역 시장</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>광주 김치 체험</span>
+  </div>
+</div>
+
+<!-- EDITORS PICK -->
+<section id="editors-pick">
+  <div class="section-label">✦ Curated by Local Editors</div>
+  <h2 class="section-title reveal">이번 달 에디터스 픽 TOP 5</h2>
+  <p class="section-desc reveal reveal-delay-1">로컬 에디터가 직접 발로 뛰며 선정한 광주 최신 핫플레이스.</p>
+
+  <div class="pick-grid">
+    <div class="pick-card reveal">
+      <div class="pick-card-bg" style="background-image: url('imgs/s1-img1.jpeg'); background-color:#1a2a4a;"></div>
+      <div class="pick-card-overlay"></div>
+      <div class="pick-card-content">
+        <div class="pick-rank">01</div>
+        <span class="pick-tag">FOOD</span>
+        <div class="pick-name">광주식 떡갈비 골목</div>
+        <div class="pick-sub">남구 봉선동 맛집 밀집 지역 — 한국 대표 육류 요리</div>
+      </div>
+    </div>
+    <div class="pick-card reveal reveal-delay-1">
+      <div class="pick-card-bg" style="background-image: url('imgs/s1-img2.jpeg'); background-color:#2a3a1a;"></div>
+      <div class="pick-card-overlay"></div>
+      <div class="pick-card-content">
+        <div class="pick-rank">02</div>
+        <span class="pick-tag">CAFE</span>
+        <div class="pick-name">동명동 카페거리</div>
+        <div class="pick-sub">감성 카페 밀집 — 인스타 성지</div>
+      </div>
+    </div>
+    <div class="pick-card reveal reveal-delay-2">
+      <div class="pick-card-bg" style="background-image: url('imgs/s1-img3.jpeg'); background-color:#1a1a3a;"></div>
+      <div class="pick-card-overlay"></div>
+      <div class="pick-card-content">
+        <div class="pick-rank">03</div>
+        <span class="pick-tag">ART</span>
+        <div class="pick-name">아시아문화전당 ACC</div>
+        <div class="pick-sub">동아시아 최대 복합 문화시설</div>
+      </div>
+    </div>
+    <div class="pick-card reveal reveal-delay-1">
+      <div class="pick-card-bg" style="background-image: url('imgs/s1-img4.jpeg'); background-color:#3a1a1a;"></div>
+      <div class="pick-card-overlay"></div>
+      <div class="pick-card-content">
+        <div class="pick-rank">04</div>
+        <span class="pick-tag">NIGHT</span>
+        <div class="pick-name">대인예술시장 야시장</div>
+        <div class="pick-sub">매주 금·토 야간 개장 — 예술 & 먹거리</div>
+      </div>
+    </div>
+    <div class="pick-card reveal reveal-delay-2">
+      <div class="pick-card-bg" style="background-image: url('imgs/s1-img5.jpeg'); background-color:#0a2a1a;"></div>
+      <div class="pick-card-overlay"></div>
+      <div class="pick-card-content">
+        <div class="pick-rank">05</div>
+        <span class="pick-tag">NATURE</span>
+        <div class="pick-name">무등산 국립공원</div>
+        <div class="pick-sub">광주 상징 영산 — 주상절리·서석대</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TASTE -->
+<section id="taste">
+  <div class="section-label">✦ Food & Cafe</div>
+  <h2 class="section-title reveal">광주 맛을 먹다</h2>
+  <p class="section-desc reveal reveal-delay-1">광주 7미부터 감성 카페까지, 음식 하나하나가 여행의 이유가 됩니다.</p>
+
+  <div class="bento-grid">
+    <!-- Highlight card -->
+    <div class="bento-card bento-c1 bento-highlight reveal">
+      <div class="bento-body">
+        <div class="bento-number">7</div>
+        <div class="bento-cat">광주 7미 (七味)</div>
+        <div class="bento-name">광주를 대표하는 일곱 가지 맛</div>
+        <div class="bento-desc" style="color:rgba(255,255,255,0.7);">
+          떡갈비 · 한정식 · 김치 · 오리탕 · 홍어삼합 · 주먹밥 · 상추튀김까지 —
+          미식 여행의 시작은 광주입니다.
+        </div>
+        <div style="margin-top:20px; display:flex; gap:8px; flex-wrap:wrap;">
+          <span style="background:rgba(255,255,255,0.15); border-radius:100px; padding:6px 14px; font-size:0.72rem; color:rgba(255,255,255,0.85);">#떡갈비</span>
+          <span style="background:rgba(255,255,255,0.15); border-radius:100px; padding:6px 14px; font-size:0.72rem; color:rgba(255,255,255,0.85);">#홍어삼합</span>
+          <span style="background:rgba(255,255,255,0.15); border-radius:100px; padding:6px 14px; font-size:0.72rem; color:rgba(255,255,255,0.85);">#김치</span>
+          <span style="background:rgba(255,255,255,0.15); border-radius:100px; padding:6px 14px; font-size:0.72rem; color:rgba(255,255,255,0.85);">#주먹밥</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento-card bento-c2 reveal reveal-delay-1">
+      <div class="bento-img" style="background-image: url('imgs/s2-img1.jpeg'); background-color:#c8956c;"></div>
+      <div class="bento-body">
+        <div class="bento-cat">한식당</div>
+        <div class="bento-name">광주식 떡갈비</div>
+        <div class="bento-desc">담백하고 부드러운 광주 고유 레시피. 봉선동 먹자골목 필수 방문.</div>
+        <div class="bento-meta">
+          <span class="bento-rating"><span class="star">★</span> 4.9</span>
+          <span class="bento-badge badge-hot">HOT</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento-card bento-c3 reveal reveal-delay-2">
+      <div class="bento-img" style="background-image: url('imgs/s2-img2.jpeg'); background-color:#5c4033;"></div>
+      <div class="bento-body">
+        <div class="bento-cat">카페</div>
+        <div class="bento-name">동명동 감성카페</div>
+        <div class="bento-desc">한옥을 개조한 카페와 브런치 스팟이 밀집.</div>
+        <div class="bento-meta">
+          <span class="bento-rating"><span class="star">★</span> 4.7</span>
+          <span class="bento-badge badge-pick">PICK</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento-card bento-c4 reveal reveal-delay-1">
+      <div class="bento-img" style="background-image: url('imgs/s2-img3.jpeg'); background-color:#7c4a2e;"></div>
+      <div class="bento-body">
+        <div class="bento-cat">전통시장</div>
+        <div class="bento-name">1913 송정역 시장</div>
+        <div class="bento-desc">1913년부터 이어온 유서 깊은 시장. 핫도그, 계란빵, 오징어볶음 등 길거리 음식의 천국. 레트로 감성 포토존으로도 유명.</div>
+        <div class="bento-meta">
+          <span class="bento-rating"><span class="star">★</span> 4.8</span>
+          <span class="bento-badge badge-new">NEW</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento-card bento-c5 reveal reveal-delay-2">
+      <div class="bento-img" style="background-image: url('imgs/s2-img4.jpeg'); background-color:#2c3e50;"></div>
+      <div class="bento-body">
+        <div class="bento-cat">야시장</div>
+        <div class="bento-name">대인예술시장 야시장</div>
+        <div class="bento-desc">금·토 저녁 개장. 예술가와 셰프가 만나는 특별한 야간 마켓. 세계 각국 길거리 음식과 핸드메이드 굿즈.</div>
+        <div class="bento-meta">
+          <span class="bento-rating"><span class="star">★</span> 4.6</span>
+          <span class="bento-badge badge-hot">HOT</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento-card bento-c6 reveal reveal-delay-1">
+      <div class="bento-img" style="background-image: url('imgs/s2-img5.jpeg'); background-color:#3a5a3a;"></div>
+      <div class="bento-body">
+        <div class="bento-cat">한식</div>
+        <div class="bento-name">한정식</div>
+        <div class="bento-desc">남도 한정식의 진수. 30여 가지 반찬.</div>
+        <div class="bento-meta">
+          <span class="bento-rating"><span class="star">★</span> 4.9</span>
+          <span class="bento-badge badge-pick">PICK</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento-card bento-c7 reveal reveal-delay-2">
+      <div class="bento-img" style="background-image: url('imgs/s2-img6.jpeg'); background-color:#4a3a2a;"></div>
+      <div class="bento-body">
+        <div class="bento-cat">카페거리</div>
+        <div class="bento-name">양림동 카페 투어</div>
+        <div class="bento-desc">역사문화마을 속 힙한 카페들. 근대건축물 사이 스페셜티 커피를 즐길 수 있는 특별한 경험.</div>
+        <div class="bento-meta">
+          <span class="bento-rating"><span class="star">★</span> 4.7</span>
+          <span class="bento-badge badge-new">NEW</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento-card bento-c8 reveal reveal-delay-3">
+      <div class="bento-body" style="background: linear-gradient(135deg, #fff7ed, #fef3c7); height:100%; display:flex; flex-direction:column; justify-content:center;">
+        <div style="font-size:2.5rem; margin-bottom:12px;">🍜</div>
+        <div class="bento-cat" style="color:var(--orange);">오리탕</div>
+        <div class="bento-name">광주 7미 중 하나</div>
+        <div class="bento-desc">진한 육수와 부드러운 오리고기의 만남</div>
+        <div class="bento-meta">
+          <span class="bento-badge badge-pick">필수 코스</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPOT -->
+<section id="spot">
+  <div class="section-label">✦ Culture & Landmark</div>
+  <h2 class="section-title reveal">광주를 느끼다</h2>
+  <p class="section-desc reveal reveal-delay-1">예술과 역사, 자연이 한 도시에 모두 담겨 있습니다.</p>
+
+  <div class="spot-grid">
+    <div class="spot-card reveal">
+      <div class="spot-card-bg" style="background-image: url('imgs/s3-img1.jpeg'); background-color:#1a1a3a;"></div>
+      <div class="spot-card-overlay"></div>
+      <div class="spot-card-content">
+        <div class="spot-icon">🏛️</div>
+        <div class="spot-label">Culture</div>
+        <div class="spot-name">아시아문화전당<br>ACC</div>
+        <div class="spot-desc">동아시아 최대 규모 복합문화시설. 연간 300개 이상의 공연과 전시가 열리는 광주의 문화 심장.</div>
+        <a href="#" class="spot-link">전시 일정 보기 →</a>
+      </div>
+    </div>
+
+    <div class="spot-card reveal reveal-delay-1">
+      <div class="spot-card-bg" style="background-image: url('imgs/s3-img2.jpeg'); background-color:#2a1a0a;"></div>
+      <div class="spot-card-overlay"></div>
+      <div class="spot-card-content">
+        <div class="spot-icon">🏘️</div>
+        <div class="spot-label">History</div>
+        <div class="spot-name">양림동<br>역사문화마을</div>
+        <div class="spot-desc">100년 된 선교사 사택부터 힙한 카페까지. 과거와 현재가 레이어처럼 쌓인 광주 최고의 골목여행지.</div>
+        <a href="#" class="spot-link">지도 보기 →</a>
+      </div>
+    </div>
+
+    <div class="spot-card reveal reveal-delay-2">
+      <div class="spot-card-bg" style="background-image: url('imgs/s3-img3.jpeg'); background-color:#0a2a0a;"></div>
+      <div class="spot-card-overlay"></div>
+      <div class="spot-card-content">
+        <div class="spot-icon">⛰️</div>
+        <div class="spot-label">Nature</div>
+        <div class="spot-name">무등산<br>국립공원</div>
+        <div class="spot-desc">광주의 영산. 주상절리 서석대, 입석대가 절경. 사계절 트레킹 코스와 함께 광주 시내 조망이 일품.</div>
+        <a href="#" class="spot-link">트레킹 코스 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSE -->
+<section id="course">
+  <div class="section-label">✦ Theme Route</div>
+  <h2 class="section-title reveal">나만의 광주 코스</h2>
+  <p class="section-desc reveal reveal-delay-1">여행 스타일에 맞게 큐레이션된 테마 코스. 그대로 따라만 해도 완벽한 하루.</p>
+
+  <div class="course-tabs">
+    <button class="course-tab active" onclick="switchCourse(this, 0)">🧳 나홀로 여행</button>
+    <button class="course-tab" onclick="switchCourse(this, 1)">💑 커플 데이트</button>
+    <button class="course-tab" onclick="switchCourse(this, 2)">🎨 아트&크래프트</button>
+    <button class="course-tab" onclick="switchCourse(this, 3)">⚡ 반나절 번개</button>
+  </div>
+
+  <div class="course-list reveal">
+    <div class="course-steps" id="courseSteps">
+      <!-- filled by JS -->
+    </div>
+
+    <div class="course-map">
+      <div class="map-placeholder">🗺️</div>
+      <div class="map-label">GWANGJU MAP</div>
+      <div class="map-sub">코스를 선택하면 지도에 경로가 표시됩니다</div>
+      <div class="map-pin" style="top:30%; left:40%;"></div>
+      <div class="map-pin" style="top:50%; left:60%; background:var(--blue);"></div>
+      <div class="map-pin" style="top:65%; left:35%;"></div>
+      <div class="map-pin" style="top:40%; left:70%; background:#8B5CF6;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDE -->
+<section id="guide">
+  <div class="section-label">✦ Travel Info</div>
+  <h2 class="section-title reveal">여행 준비 가이드</h2>
+  <p class="section-desc reveal reveal-delay-1">광주 여행을 더 스마트하게. 교통부터 숙박, 축제까지 한 번에.</p>
+
+  <div class="guide-grid">
+    <!-- Transport -->
+    <div class="guide-card wide reveal">
+      <span class="guide-icon">🚆</span>
+      <div class="guide-title">광주 교통 가이드</div>
+      <div class="guide-desc">서울에서 KTX로 1시간 40분. 도착 후 공공자전거 '타랑께'로 시내를 자유롭게 누비세요.</div>
+      <div class="transport-items">
+        <div class="transport-item">
+          <div class="transport-icon">🚄</div>
+          <div>
+            <div class="transport-name">KTX 광주송정역</div>
+            <div class="transport-sub">서울 ↔ 광주 1시간 40분</div>
+          </div>
+        </div>
+        <div class="transport-item">
+          <div class="transport-icon">🚌</div>
+          <div>
+            <div class="transport-name">시내버스 / 지하철</div>
+            <div class="transport-sub">1·2호선 운행 중</div>
+          </div>
+        </div>
+        <div class="transport-item">
+          <div class="transport-icon">🚲</div>
+          <div>
+            <div class="transport-name">공공자전거 타랑께</div>
+            <div class="transport-sub">앱 결제 · 무인 대여</div>
+          </div>
+        </div>
+        <div class="transport-item">
+          <div class="transport-icon">🚕</div>
+          <div>
+            <div class="transport-name">카카오T / 택시</div>
+            <div class="transport-sub">광주 전역 운행</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accommodation -->
+    <div class="guide-card reveal reveal-delay-1">
+      <span class="guide-icon">🏡</span>
+      <div class="guide-title">감성 숙박 큐레이션</div>
+      <div class="guide-desc">현지 감성 물씬 나는 숙소 추천. 한옥스테이부터 디자이너 호텔까지.</div>
+      <div class="accom-grid">
+        <div class="accom-card">
+          <div class="accom-img" style="background-image:url('imgs/s4-img1.jpeg'); background-color:#4a3a2a;"></div>
+          <div class="accom-info">
+            <div class="accom-name">양림동 한옥스테이</div>
+            <div class="accom-price">₩85,000~</div>
+          </div>
+        </div>
+        <div class="accom-card">
+          <div class="accom-img" style="background-image:url('imgs/s4-img2.jpeg'); background-color:#2a3a4a;"></div>
+          <div class="accom-info">
+            <div class="accom-name">동구 디자인 호텔</div>
+            <div class="accom-price">₩120,000~</div>
+          </div>
+        </div>
+        <div class="accom-card">
+          <div class="accom-img" style="background-image:url('imgs/s4-img3.jpeg'); background-color:#1a2a3a;"></div>
+          <div class="accom-info">
+            <div class="accom-name">충장로 게스트하우스</div>
+            <div class="accom-price">₩38,000~</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Festival Calendar -->
+    <div class="guide-card reveal reveal-delay-2">
+      <span class="guide-icon">🗓️</span>
+      <div class="guide-title">2025 광주 축제 캘린더</div>
+      <div class="guide-desc">놓치면 후회하는 광주 대표 축제 일정.</div>
+      <div class="festival-list">
+        <div class="festival-item">
+          <div class="festival-month">
+            <span class="f-month-abbr">MAY</span>
+            <span class="f-month-num">5</span>
+          </div>
+          <div class="festival-info">
+            <div class="festival-name">광주비엔날레 프리뷰</div>
+            <div class="festival-date">2025.05.10 – 05.18 · 아시아문화전당</div>
+          </div>
+          <button class="festival-save" onclick="this.classList.toggle('saved');this.textContent=this.classList.contains('saved')?'❤️':'🤍'">🤍</button>
+        </div>
+        <div class="festival-item">
+          <div class="festival-month">
+            <span class="f-month-abbr">JUL</span>
+            <span class="f-month-num">7</span>
+          </div>
+          <div class="festival-info">
+            <div class="festival-name">광주 세계김치축제</div>
+            <div class="festival-date">2025.07.04 – 07.06 · 김대중컨벤션센터</div>
+          </div>
+          <button class="festival-save" onclick="this.classList.toggle('saved');this.textContent=this.classList.contains('saved')?'❤️':'🤍'">🤍</button>
+        </div>
+        <div class="festival-item">
+          <div class="festival-month">
+            <span class="f-month-abbr">SEP</span>
+            <span class="f-month-num">9</span>
+          </div>
+          <div class="festival-info">
+            <div class="festival-name">광주비엔날레 2025</div>
+            <div class="festival-date">2025.09.05 – 11.01 · 비엔날레전시관</div>
+          </div>
+          <button class="festival-save" onclick="this.classList.toggle('saved');this.textContent=this.classList.contains('saved')?'❤️':'🤍'">🤍</button>
+        </div>
+        <div class="festival-item">
+          <div class="festival-month">
+            <span class="f-month-abbr">OCT</span>
+            <span class="f-month-num">10</span>
+          </div>
+          <div class="festival-info">
+            <div class="festival-name">무등산 단풍 페스티벌</div>
+            <div class="festival-date">2025.10.18 – 10.26 · 무등산 일원</div>
+          </div>
+          <button class="festival-save" onclick="this.classList.toggle('saved');this.textContent=this.classList.contains('saved')?'❤️':'🤍'">🤍</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SNS FEED -->
+<div class="sns-section">
+  <div class="sns-header">
+    <div class="sns-title">REAL GWANGJU VIBES</div>
+    <div class="sns-hashtag">#광주여행 #광주핫플 #gwangju</div>
+  </div>
+  <div style="overflow:hidden;">
+    <div class="sns-track">
+      <!-- Row 1 + duplicate for loop -->
+      <div class="sns-item"><div class="sns-item-bg" style="background-image:url('imgs/s1-img1.jpeg'); background-color:#2a1a0a;"></div><div class="sns-item-overlay"><div class="sns-like">❤️</div></div></div>
+      <div class="sns-item"><div class="sns-item-bg" style="background-image:url('imgs/s1-img2.jpeg'); background-color:#1a2a1a;"></div><div class="sns-item-overlay"><div class="sns-like">❤️</div></div></div>
+      <div class="sns-item"><div class="sns-item-bg" style="background-image:url('imgs/s1-img3.jpeg'); background-color:#3a2a1a;"></div><div class="sns-item-overlay"><div class="sns-like">❤️</div></div></div>
+      <div class="sns-item"><div class="sns-item-bg" style="background-image:url('imgs/s1-img4.jpeg'); background-color:#1a1a3a;"></div><div class="sns-item-overlay"><div class="sns-like">❤️</div></div></div>
+      <div class="sns-item"><div class="sns-item-bg" style="background-image:url('imgs/s1-img5.jpeg'); background-color:#0a2a0a;"></div><div class="sns-item-overlay"><div class="sns-like">❤️</div></div></div>
+      <div class="sns-item"><div class="sns-item-bg" style="background-image:url('imgs/s2-img1.jpeg'); background-color:#3a1a0a;"></div><div class="sns-item-overlay"><div class="sns-like">❤️</div></div></div>
+      <div class="sns-item"><div class="sns-item-bg" style="background-image:url('imgs/s2-img2.jpeg'); background-color:#2a3a1a;"></div><div class="sns-item-overlay"><div class="sns-like">❤️</div></div></div>
+      <!-- duplicates -->
+      <div class="sns-item"><div class="sns-item-bg" style="background-image:url('imgs/s2-img3.jpeg'); background-color:#2a1a0a;"></div><div class="sns-item-overlay"><div class="sns-like">❤️</div></div></div>
+      <div class="sns-item"><div class="sns-item-bg" style="background-image:url('imgs/s2-img4.jpeg'); background-color:#1a2a1a;"></div><div class="sns-item-overlay"><div class="sns-like">❤️</div></div></div>
+      <div class="sns-item"><div class="sns-item-bg" style="background-image:url('imgs/s2-img5.jpeg'); background-color:#3a2a1a;"></div><div class="sns-item-overlay"><div class="sns-like">❤️</div></div></div>
+      <div class="sns-item"><div class="sns-item-bg" style="background-image:url('imgs/s2-img6.jpeg'); background-color:#1a1a3a;"></div><div class="sns-item-overlay"><div class="sns-like">❤️</div></div></div>
+      <div class="sns-item"><div class="sns-item-bg" style="background-image:url('imgs/s3-img1.jpeg'); background-color:#0a2a0a;"></div><div class="sns-item-overlay"><div class="sns-like">❤️</div></div></div>
+      <div class="sns-item"><div class="sns-item-bg" style="background-image:url('imgs/s3-img2.jpeg'); background-color:#3a1a0a;"></div><div class="sns-item-overlay"><div class="sns-like">❤️</div></div></div>
+      <div class="sns-item"><div class="sns-item-bg" style="background-image:url('imgs/s3-img3.jpeg'); background-color:#2a3a1a;"></div><div class="sns-item-overlay"><div class="sns-like">❤️</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">GWJ<span>.</span></div>
+      <p class="footer-tagline">
+        전통과 힙함이 공존하는 도시, 광주.<br>
+        당신의 특별한 여행을 설계합니다.
+      </p>
+      <div class="social-links" style="margin-top:24px;">
+        <a class="social-link" href="#">📸</a>
+        <a class="social-link" href="#">▶️</a>
+        <a class="social-link" href="#">💬</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">탐색</div>
+      <ul class="footer-links">
+        <li><a href="#intro">인트로</a></li>
+        <li><a href="#taste">맛집 & 카페</a></li>
+        <li><a href="#spot">핫플레이스</a></li>
+        <li><a href="#course">테마 코스</a></li>
+        <li><a href="#guide">여행 가이드</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">여행 정보</div>
+      <ul class="footer-links">
+        <li><a href="#">교통 안내</a></li>
+        <li><a href="#">숙박 예약</a></li>
+        <li><a href="#">축제 캘린더</a></li>
+        <li><a href="#">관광 지도</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">관련 사이트</div>
+      <ul class="footer-links">
+        <li><a href="#">광주광역시 공식</a></li>
+        <li><a href="#">광주관광재단</a></li>
+        <li><a href="#">아시아문화전당</a></li>
+        <li><a href="#">광주비엔날레</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Gwangju Tourism. All rights reserved.</span>
+    <span>광주광역시 관광홍보 웹페이지</span>
+  </div>
+</footer>
+
+<script>
+  // ── SCROLL REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── COURSE DATA ──
+  const courses = [
+    {
+      label: '나홀로 여행',
+      steps: [
+        { time: '09:00 AM', name: '1913 송정역 시장', tip: '출발 전 아침은 여기서. 레트로 감성에 빠져보세요.', highlight: false },
+        { time: '11:00 AM', name: '양림동 역사마을 산책', tip: '선교사 사택, 이장우 가옥 탐방. 혼자여도 충분히 풍성한 시간.', highlight: true },
+        { time: '13:30 PM', name: '동명동 브런치 카페', tip: '혼자라도 좋은 창가 자리. 스페셜티 커피와 책 한 권.', highlight: false },
+        { time: '15:30 PM', name: '아시아문화전당 ACC', tip: '기획 전시 무료 입장. 혼자 천천히 둘러보기 딱 좋아요.', highlight: false },
+        { time: '19:00 PM', name: '대인예술시장 야시장', tip: '금·토 저녁 열림. 혼자서도 부담 없이 즐기는 야간 마켓.', highlight: true },
+      ]
+    },
+    {
+      label: '커플 데이트',
+      steps: [
+        { time: '10:00 AM', name: '양림동 카페투어', tip: '둘이서 카페 호핑. 포토존 많아서 인스타 성지 코스.', highlight: false },
+        { time: '12:30 PM', name: '광주식 떡갈비 점심', tip: '봉선동 먹자골목에서 광주 대표 음식 함께 즐기기.', highlight: true },
+        { time: '14:30 PM', name: 'ACC 전시 & 공연', tip: '둘이 함께 아트 데이트. 낭만적인 문화 경험.', highlight: false },
+        { time: '17:00 PM', name: '충장로 쇼핑', tip: '광주 패션·잡화 메인 스트리트. 기념품 쇼핑도 여기서.', highlight: false },
+        { time: '19:30 PM', name: '국립아시아문화전당 야경', tip: '조명이 켜진 ACC 야경은 광주 최고 로맨틱 스팟.', highlight: true },
+      ]
+    },
+    {
+      label: '아트&크래프트',
+      steps: [
+        { time: '10:00 AM', name: '국립아시아문화전당', tip: '아시아 현대미술·공연예술의 허브. 기획전시 체크 필수.', highlight: true },
+        { time: '13:00 PM', name: '양림동 공방거리', tip: '도자기, 가죽공예, 염색 등 체험 프로그램 운영.', highlight: false },
+        { time: '15:30 PM', name: '광주미술관', tip: '남도 미술의 정수. 의재 허백련부터 현대작가까지.', highlight: false },
+        { time: '18:00 PM', name: '대인시장 예술촌', tip: '작가들의 작업실이 오픈된 특별한 예술 공간.', highlight: true },
+      ]
+    },
+    {
+      label: '반나절 번개',
+      steps: [
+        { time: '10:00 AM', name: '동명동 카페거리', tip: '광주 감성 카페 1시간 코스. 포토존 세 곳 필수.', highlight: false },
+        { time: '11:30 AM', name: '양림동 빠른 산책', tip: '30분이면 핵심 포인트 다 볼 수 있어요.', highlight: false },
+        { time: '13:00 PM', name: '광주 7미 점심', tip: '떡갈비 or 한정식. 인생 맛집 결정!', highlight: true },
+        { time: '14:30 PM', name: 'ACC 로비 & 광장', tip: '내부 안 들어가도 외관과 광장만으로 충분한 포토스팟.', highlight: false },
+      ]
+    }
+  ];
+
+  function renderCourse(idx) {
+    const c = courses[idx];
+    const container = document.getElementById('courseSteps');
+    container.innerHTML = c.steps.map((s, i) => `
+      <div class="step ${s.highlight ? 'highlight-step' : ''}">
+        <div class="step-num">${i + 1}</div>
+        <div class="step-info">
+          <div class="step-time">${s.time}</div>
+          <div class="step-name">${s.name}</div>
+          <div class="step-tip">${s.tip}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function switchCourse(btn, idx) {
+    document.querySelectorAll('.course-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCourse(idx);
+  }
+
+  renderCourse(0);
+
+  // ── NAV ACTIVE ──
+  const sections = document.querySelectorAll('section[id], #editors-pick');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) {
+        current = s.id;
+      }
+    });
+    navLinks.forEach(a => {
+      a.style.color = '';
+      if (a.getAttribute('href') === '#' + current) {
+        a.style.color = 'var(--orange)';
+      }
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>
